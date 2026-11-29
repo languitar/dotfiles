@@ -6,7 +6,7 @@
 
     // Choose the order of the modules
     "modules-left": ["idle_inhibitor", "sway/workspaces", "sway/mode"],
-    "modules-right": ["memory#ram", "memory#swap", "disk#root", "disk#docker", "disk#home", "pulseaudio", "backlight", "battery", "sway/language", "tray", "clock"],
+    "modules-right": ["memory#ram", "memory#swap", "disk", "pulseaudio", "backlight", "battery", "sway/language", "tray", "clock"],
 
     // Modules configuration
     "sway/workspaces": {
@@ -52,28 +52,8 @@
             "critical": 95
         }
     },
-    "disk#root": {
-        "path": "/",
-        "format": "",
-        "format-warning": " {path} {percentage_used}%",
-        "format-critical": " {path} {percentage_used}%",
-        "states": {
-            "warning": 90,
-            "critical": 95
-        }
-    },
-    "disk#home": {
-        "path": "/home",
-        "format": "",
-        "format-warning": " {path} {percentage_used}%",
-        "format-critical": " {path} {percentage_used}%",
-        "states": {
-            "warning": 90,
-            "critical": 95
-        }
-    },
-    "disk#docker": {
-        "path": "/var/lib/docker",
+    "disk": {
+        "paths": ["/", "/tmp", "/home"],
         "format": "",
         "format-warning": " {path} {percentage_used}%",
         "format-critical": " {path} {percentage_used}%",
