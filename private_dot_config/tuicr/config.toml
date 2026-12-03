@@ -1,0 +1,8 @@
+comment_types = [
+  { id = "comment", definition = "unclassified remark", color = "gray" },
+  { id = "question", definition = "ask for clarification", color = "yellow" },
+  { id = "issue", definition = "definite problems to fix", color = "red" },
+  { id = "suggestion", definition = "possible improvements", color = "blue" },
+  { id = "nit", label = "nitpick", definition = "small optional tweaks", color = "green" },
+]
+wrap = true
