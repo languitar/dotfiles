@@ -98,7 +98,38 @@ tooltip label {
     padding: 0 9px;
 }
 
+/* Something is sharing the screen or recording audio. */
+#privacy {
+    padding: 0 7px;
+}
+#privacy-item {
+    color: @red;
+}
+
+/* No text until a disk fills up, so no padding either; otherwise it leaves a gap. */
+#disk:not(.warning):not(.critical) {
+    padding: 0;
+}
+
 #idle_inhibitor.activated { color: @yellow; }
+
+/* On the left, the caffeine icon and the workspaces are separate pills. */
+.modules-left {
+    background: transparent;
+    padding: 0;
+}
+#idle_inhibitor,
+#workspaces {
+    background: alpha(@nord1, 0.96);
+    border-radius: 9px;
+}
+#idle_inhibitor {
+    padding: 0 10px;
+    margin-right: 8px;
+}
+#workspaces {
+    padding: 0 4px;
+}
 #pulseaudio.muted        { color: @nord3; }
 #battery.charging,
 #battery.plugged         { color: @green; }
