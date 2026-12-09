@@ -1,0 +1,35 @@
+# Nord theme
+color=2e3440
+font=JetBrainsMono Nerd Font
+font-size=24
+indicator-radius=90
+indicator-thickness=8
+show-failed-attempts
+ignore-empty-password
+
+inside-color=2e3440
+ring-color=4c566a
+line-color=2e3440
+separator-color=00000000
+text-color=d8dee9
+key-hl-color=88c0d0
+bs-hl-color=d08770
+
+inside-ver-color=2e3440
+ring-ver-color=81a1c1
+text-ver-color=d8dee9
+line-ver-color=2e3440
+
+inside-wrong-color=2e3440
+ring-wrong-color=bf616a
+text-wrong-color=bf616a
+line-wrong-color=2e3440
+
+inside-clear-color=2e3440
+ring-clear-color=a3be8c
+text-clear-color=d8dee9
+line-clear-color=2e3440
+
+layout-bg-color=3b4252
+layout-border-color=00000000
+layout-text-color=d8dee9
