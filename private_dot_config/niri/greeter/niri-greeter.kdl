@@ -1,0 +1,62 @@
+// Minimal niri config for the greetd greeter: install as /etc/greetd/niri-greeter.kdl.
+// Mirrors the hardware bits of ~/.config/niri/config.kdl; everything else stays off.
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            variant "altgr-intl"
+            options "caps:escape,compose:menu"
+        }
+        numlock
+    }
+    touchpad {
+        tap
+        dwt
+        natural-scroll
+    }
+}
+
+output "eDP-1" {
+    scale 2
+}
+
+// Run ReGreet; when it exits (after a login, or if it crashes) quit niri so greetd starts the
+// session (or restarts the greeter).
+spawn-sh-at-startup "regreet; niri msg action quit --skip-confirmation"
+
+// No X11 apps here.
+xwayland-satellite {
+    off
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+layout {
+    gaps 0
+    // Nord0, shown on outputs ReGreet does not cover.
+    background-color "#2e3440"
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+}
+
+animations {
+    off
+}
+
+window-rule {
+    open-fullscreen true
+}
+
+// No binds block: no spawning terminals or quitting from the login screen. The power buttons in
+// ReGreet and Ctrl+Alt+F<n> (VT switching) keep working.
+binds {
+}

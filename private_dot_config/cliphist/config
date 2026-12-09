@@ -1,0 +1,2 @@
+# Keep the history in RAM (tmpfs), so it is gone after a reboot.
+db-path /run/user/1000/cliphist/db

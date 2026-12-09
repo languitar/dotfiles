@@ -1,0 +1,341 @@
+// This config is in the KDL format: https://kdl.dev
+// "/-" comments out the following node.
+// Check the wiki for a full description of the configuration:
+// https://niri-wm.github.io/niri/Configuration:-Introduction
+//
+// Ported from ~/.config/sway/config. All navigation works with h/j/k/l; arrow keys
+// are only kept as extras. The previous niri config is in config.kdl.bak.
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            variant "altgr-intl"
+            options "caps:escape,compose:menu"
+        }
+        numlock
+    }
+
+    touchpad {
+        tap
+        dwt
+        natural-scroll
+        middle-emulation
+    }
+
+    // Focus windows and outputs automatically when moving the mouse into them.
+    // focus-follows-mouse max-scroll-amount="0%"
+}
+
+// Run `niri msg outputs` to find output names.
+// Internal display. niri would auto-pick 1.75; sway used 2.
+output "eDP-1" {
+    scale 2
+}
+
+layout {
+    gaps 8
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    default-column-width { proportion 0.5; }
+
+    // sway used `workspace_layout tabbed`: windows stacked into one column show as tabs.
+    default-column-display "tabbed"
+
+
+    // Nord palette: https://www.nordtheme.com/docs/colors-and-palettes
+    // Transparent so the swaybg wallpaper (placed in the backdrop) shows through.
+    background-color "transparent"
+
+    focus-ring {
+        width 2
+        active-color "#88c0d0"
+        inactive-color "#4c566a"
+        urgent-color "#bf616a"
+    }
+
+    border {
+        off
+    }
+
+    // Only show the tab bar when a column actually holds several windows.
+    tab-indicator {
+        hide-when-single-tab
+        gap 6
+        width 4
+        corner-radius 4
+        active-color "#88c0d0"
+        inactive-color "#4c566a"
+        urgent-color "#bf616a"
+    }
+
+    insert-hint {
+        color "#88c0d066"
+    }
+
+    shadow {
+        on
+        softness 20
+        spread 2
+        offset x=0 y=4
+        color "#00000060"
+    }
+}
+
+overview {
+    backdrop-color "#242933"
+}
+
+// Named workspaces. They come first, in this order; keep the list in scripts/workspace-cleanup.sh in sync.
+// "term" is the home of the terminal (Mod+Minus). It sits in front and is not counted: Mod+<n>, waybar
+// and scripts/switch.sh number the workspaces after it, so www = 1 and mail = 2 as in sway.
+workspace "term"
+workspace "www"
+workspace "mail"
+
+// Autostart
+spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc -s ~/.config/waybar/style-niri.css"
+spawn-at-startup "mako"
+// Wallpaper: city skyline from github.com/dharmx/walls (nord category; no license, personal use).
+spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/languitar/Pictures/Wallpapers/nord_city_skyline.png"
+spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+// ~/.config/autostart entries (Firefox, Thunderbird, Nextcloud, gammastep-indicator, ...) are started by
+// systemd: niri.service pulls in xdg-desktop-autostart.target. Don't run dex as well, it starts them twice.
+spawn-at-startup "~/.config/niri/scripts/workspace-cleanup.sh"
+// Start on www rather than on the first workspace, which is the terminal.
+spawn-at-startup "niri" "msg" "action" "focus-workspace" "www"
+// Terminal for Mod+Minus, so it is ready on first use (same command as in the binding).
+spawn-at-startup "foot" "--app-id=scratch-terminal" "--working-directory=/home/languitar"
+spawn-sh-at-startup "swayidle -w timeout 300 '{ ! command -v chayang >/dev/null || chayang -d 10; } && swaylock -f' timeout 360 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+animations {
+    // slowdown 3.0
+}
+
+// Show the wallpaper behind the overview too.
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
+// ---------------------------------------------------------------------------
+// Window rules
+// ---------------------------------------------------------------------------
+
+// Rounded corners for all windows.
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+// Full-width terminal on its own workspace (Mod+Minus).
+window-rule {
+    match app-id="^scratch-terminal$"
+    open-on-workspace "term"
+    open-maximized true
+}
+// Autostarted with the session: don't jump to it.
+window-rule {
+    match app-id="^scratch-terminal$" at-startup=true
+    open-focused false
+}
+
+// Screenshot editor (Mod+P). scripts/screenshot.sh makes satty fit its window to the screenshot and screen.
+window-rule {
+    match app-id=r#"^com\.gabm\.satty$"#
+    open-floating true
+}
+
+// Workspace assignments
+window-rule {
+    match app-id="^firefox$"
+    open-on-workspace "www"
+}
+window-rule {
+    match app-id=r#"(?i)thunderbird"#
+    open-on-workspace "mail"
+}
+
+// Floating windows
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match title="^Firefox — Sharing Indicator$"
+    match app-id="^firefox$" title="Bitwarden Password Manager"
+    match app-id="^jetbrains-" title="^splash$"
+    open-floating true
+}
+
+// ---------------------------------------------------------------------------
+// Key bindings (Mod = Super)
+// ---------------------------------------------------------------------------
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Programs
+    Mod+Return hotkey-overlay-title="Terminal" { spawn "foot"; }
+    Mod+Minus hotkey-overlay-title="Toggle terminal workspace" { spawn "~/.config/niri/scripts/scratchpad.sh" "toggle" "term" "^scratch-terminal$" "foot" "--app-id=scratch-terminal" "--working-directory=/home/languitar"; }
+    Mod+Space hotkey-overlay-title="Run command" { spawn-sh "cmd=$(bash -c 'compgen -c' | sort -u | fuzzel --dmenu -p 'run: ') && exec bash -c \"$cmd\""; }
+    Mod+D hotkey-overlay-title="Run application" { spawn "fuzzel"; }
+    Mod+T hotkey-overlay-title="Type password" { spawn "~/.config/niri/scripts/fuzzelbw.sh"; }
+    Mod+Shift+T hotkey-overlay-title=null { spawn "~/.config/niri/scripts/fuzzelbw.sh" "--user"; }
+    Mod+Shift+0 hotkey-overlay-title=null { spawn "~/.config/niri/scripts/ykoath.sh"; }
+    Mod+Ctrl+X hotkey-overlay-title="Lock screen" { spawn "swaylock" "-f"; }
+    Mod+P hotkey-overlay-title="Screenshot" { spawn "~/.config/niri/scripts/screenshot.sh"; }
+    Mod+Shift+P hotkey-overlay-title=null { spawn "~/.config/niri/scripts/screenshot.sh" "--delay"; }
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    // Pick from the cliphist history; cancelling leaves the clipboard alone.
+    Mod+Shift+V hotkey-overlay-title="Clipboard history" { spawn-sh "sel=$(cliphist list | fuzzel --dmenu --with-nth 2 -p 'clipboard: ') && [ -n \"$sel\" ] && printf '%s' \"$sel\" | cliphist decode | wl-copy"; }
+
+    // Quick switching via fuzzel
+    Mod+Shift+M hotkey-overlay-title="Focus window by name" { spawn "~/.config/niri/scripts/switch.sh" "focus-window"; }
+    Mod+M hotkey-overlay-title=null { spawn "~/.config/niri/scripts/switch.sh" "focus-workspace"; }
+    Mod+I hotkey-overlay-title=null { spawn "~/.config/niri/scripts/switch.sh" "move-to-workspace"; }
+    Mod+Shift+I hotkey-overlay-title=null { spawn "~/.config/niri/scripts/switch.sh" "pull-window"; }
+    Mod+N hotkey-overlay-title="Go to/create named workspace" { spawn "~/.config/niri/scripts/switch.sh" "new-workspace"; }
+    Mod+Shift+N hotkey-overlay-title=null { spawn "~/.config/niri/scripts/switch.sh" "rename-workspace"; }
+    Mod+Y hotkey-overlay-title=null { spawn "~/.config/niri/scripts/switch.sh" "urgent"; }
+
+    Mod+Shift+Q repeat=false { close-window; }
+    Mod+A repeat=false { toggle-overview; }
+
+    // Focus: h/l move between columns, j/k between windows in a column and
+    // continue to the next/previous workspace at the column's ends.
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-or-workspace-down; }
+    Mod+K { focus-window-or-workspace-up; }
+    Mod+L { focus-column-right; }
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-or-workspace-down; }
+    Mod+Up    { focus-window-or-workspace-up; }
+    Mod+Right { focus-column-right; }
+    Mod+Tab { focus-monitor-next; }
+
+    // Move windows
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+J { move-window-down-or-to-workspace-down; }
+    Mod+Ctrl+K { move-window-up-or-to-workspace-up; }
+    Mod+Ctrl+L { move-column-right; }
+
+    // Workspaces (niri stacks them vertically)
+    Mod+Shift+H { focus-workspace-up; }
+    Mod+Shift+K { focus-workspace-up; }
+    Mod+Shift+J { focus-workspace-down; }
+    Mod+Shift+L { focus-workspace-down; }
+    Mod+Ctrl+Shift+K { move-column-to-workspace-up; }
+    Mod+Ctrl+Shift+J { move-column-to-workspace-down; }
+
+    // Monitors
+    Mod+U { move-window-to-monitor-left; }
+    Mod+O { move-window-to-monitor-right; }
+    Mod+Ctrl+U { move-window-to-monitor-down; }
+    Mod+Ctrl+O { move-window-to-monitor-up; }
+    Mod+Shift+U { move-workspace-to-monitor-left; }
+    Mod+Shift+O { move-workspace-to-monitor-right; }
+    Mod+Ctrl+Shift+U { move-workspace-to-monitor-down; }
+    Mod+Ctrl+Shift+O { move-workspace-to-monitor-up; }
+
+    // Mod+<n> goes to the nth workspace as numbered in the bar (1 = www, 2 = mail). niri's own index is
+    // one higher because "term" comes first.
+    Mod+1 { focus-workspace 2; }
+    Mod+2 { focus-workspace 3; }
+    Mod+3 { focus-workspace 4; }
+    Mod+4 { focus-workspace 5; }
+    Mod+5 { focus-workspace 6; }
+    Mod+6 { focus-workspace 7; }
+    Mod+7 { focus-workspace 8; }
+    Mod+8 { focus-workspace 9; }
+    Mod+9 { focus-workspace 10; }
+    Mod+0 { focus-workspace 11; }
+    Mod+Ctrl+1 { move-column-to-workspace 2; }
+    Mod+Ctrl+2 { move-column-to-workspace 3; }
+    Mod+Ctrl+3 { move-column-to-workspace 4; }
+    Mod+Ctrl+4 { move-column-to-workspace 5; }
+    Mod+Ctrl+5 { move-column-to-workspace 6; }
+    Mod+Ctrl+6 { move-column-to-workspace 7; }
+    Mod+Ctrl+7 { move-column-to-workspace 8; }
+    Mod+Ctrl+8 { move-column-to-workspace 9; }
+    Mod+Ctrl+9 { move-column-to-workspace 10; }
+    Mod+Ctrl+0 { move-column-to-workspace 11; }
+    Mod+Grave { focus-workspace-previous; }
+
+    // Columns ("splits"): Mod+V stacks the window to the right into this column,
+    // Mod+B takes the bottom window back out. Brackets move the focused window in/out.
+    Mod+V { consume-window-into-column; }
+    Mod+B { expel-window-from-column; }
+    Mod+BracketLeft  hotkey-overlay-title=null { consume-or-expel-window-left; }
+    Mod+BracketRight hotkey-overlay-title=null { consume-or-expel-window-right; }
+    Mod+W { toggle-column-tabbed-display; }
+    Mod+S { toggle-column-tabbed-display; }
+    Mod+C { center-column; }
+    Mod+Ctrl+C { center-visible-columns; }
+
+    // Fullscreen / sizes (sway's resize mode is Mod+Alt+hjkl here)
+    Mod+F { fullscreen-window; }
+    Mod+Shift+F { maximize-column; }
+    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+Alt+H { set-column-width "-10%"; }
+    Mod+Alt+L { set-column-width "+10%"; }
+    Mod+Alt+K { set-window-height "-10%"; }
+    Mod+Alt+J { set-window-height "+10%"; }
+
+    // Floating
+    Mod+Shift+Space { toggle-window-floating; }
+    Mod+Ctrl+Space { switch-focus-between-floating-and-tiling; }
+
+    // Mouse wheel
+    Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+    Mod+WheelScrollRight      { focus-column-right; }
+    Mod+WheelScrollLeft       { focus-column-left; }
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp   { focus-column-left; }
+
+    // Media keys (with wob feedback, as in sway)
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ +5% && pactl get-sink-volume @DEFAULT_SINK@ | head -n 1 | awk '{print substr($5, 1, length($5)-1)}' > $XDG_RUNTIME_DIR/wob.sock"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ -5% && pactl get-sink-volume @DEFAULT_SINK@ | head -n 1 | awk '{print substr($5, 1, length($5)-1)}' > $XDG_RUNTIME_DIR/wob.sock"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "pactl set-sink-mute @DEFAULT_SINK@ toggle && ( [ \"$(pactl get-sink-mute @DEFAULT_SINK@)\" = 'Mute: yes' ] && echo 0 > $XDG_RUNTIME_DIR/wob.sock ) || pactl get-sink-volume @DEFAULT_SINK@ | head -n 1 | awk '{print substr($5, 1, length($5)-1)}' > $XDG_RUNTIME_DIR/wob.sock"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "pactl" "set-source-mute" "@DEFAULT_SOURCE@" "toggle"; }
+    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioStop allow-when-locked=true { spawn "playerctl" "stop"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "brightnessctl set +5% -m | cut -d ',' -f 4 | tr -d '%' > $XDG_RUNTIME_DIR/wob.sock"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl set 5%- -m | cut -d ',' -f 4 | tr -d '%' > $XDG_RUNTIME_DIR/wob.sock"; }
+    XF86KbdBrightnessUp { spawn-sh "brightnessctl -d smc::kbd_backlight set +5% -m | cut -d ',' -f 4 | tr -d '%' > $XDG_RUNTIME_DIR/wob.sock"; }
+    XF86KbdBrightnessDown { spawn-sh "brightnessctl -d smc::kbd_backlight set 5%- -m | cut -d ',' -f 4 | tr -d '%' > $XDG_RUNTIME_DIR/wob.sock"; }
+
+    // Notifications (mako)
+    Mod+Ctrl+N hotkey-overlay-title=null { spawn "makoctl" "dismiss"; }
+    Mod+Ctrl+Shift+N hotkey-overlay-title=null { spawn "makoctl" "dismiss" "--all"; }
+
+    // Session
+    Mod+Shift+C hotkey-overlay-title=null { spawn "niri" "msg" "action" "load-config-file"; }
+    Mod+Shift+E hotkey-overlay-title="Power menu" { spawn "~/.config/niri/scripts/exit.sh"; }
+    Ctrl+Alt+Delete { quit; }
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+}

@@ -1,0 +1,29 @@
+# ReGreet: install as /etc/greetd/regreet.toml
+# Go straight to the password prompt for the last user and session; Cancel shows the selection.
+skip_selection = true
+
+[background]
+# Copied from ~/Pictures/Wallpapers/nord_city_skyline.png: the greeter user cannot read $HOME.
+path = "/usr/share/backgrounds/nord_city_skyline.png"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = true
+cursor_theme_name = "Adwaita"
+cursor_blink = true
+font_name = "JetBrainsMono Nerd Font 12"
+icon_theme_name = "Adwaita"
+# Plain Adwaita (dark); regreet.css recolours it to Nord.
+theme_name = "Adwaita"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[appearance]
+greeting_msg = "Welcome back"
+
+[widget.clock]
+format = "%a %d %b  %H:%M"
+resolution = "500ms"
+label_width = 220

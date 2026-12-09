@@ -1,0 +1,10 @@
+# greetd: install as /etc/greetd/config.toml
+[terminal]
+# VT the greeter runs on. emptty used 7; greetd's package conflicts with getty@tty1 and uses 1.
+vt = 1
+
+[default_session]
+# The greeter runs in its own small niri instance, so it uses the same scaling and keymap as the
+# real session. The niri config quits niri once ReGreet exits.
+command = "niri -c /etc/greetd/niri-greeter.kdl"
+user = "greeter"
