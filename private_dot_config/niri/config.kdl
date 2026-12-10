@@ -237,14 +237,16 @@ binds {
     Mod+Ctrl+L { move-column-right; }
 
     // Workspaces (niri stacks them vertically)
-    Mod+Shift+H { focus-workspace-up; }
     Mod+Shift+K { focus-workspace-up; }
     Mod+Shift+J { focus-workspace-down; }
-    Mod+Shift+L { focus-workspace-down; }
     Mod+Ctrl+Shift+K { move-column-to-workspace-up; }
     Mod+Ctrl+Shift+J { move-column-to-workspace-down; }
 
-    // Monitors
+    // Monitors: h/l focus or take the column along, u/o move single windows or whole workspaces
+    Mod+Shift+H { focus-monitor-left; }
+    Mod+Shift+L { focus-monitor-right; }
+    Mod+Ctrl+Shift+H { move-column-to-monitor-left; }
+    Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
     Mod+U { move-window-to-monitor-left; }
     Mod+O { move-window-to-monitor-right; }
     Mod+Ctrl+U { move-window-to-monitor-down; }
