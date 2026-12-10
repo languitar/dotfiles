@@ -164,7 +164,8 @@ window-rule {
 
 // Workspace assignments
 window-rule {
-    match app-id="^firefox$"
+    // Only the autostarted windows (first 60 s of the session); later ones open on the current workspace.
+    match app-id="^firefox$" at-startup=true
     open-on-workspace "www"
 }
 window-rule {
