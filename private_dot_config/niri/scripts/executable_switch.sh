@@ -4,9 +4,11 @@ set -uo pipefail
 
 here=$(dirname "$(readlink -f "$0")")
 
-# jq function: a workspace's name, or its number as in waybar and Mod+<n>, which skip "term".
-label='def ws_label($all): . as $w | .name // (.idx
-    - ([$all[] | select(.name == "term" and .output == $w.output and .idx < $w.idx)] | length) | tostring);'
+# jq function: a workspace's name, or its number as in waybar and Mod+<n>, which skip "term". With
+# several monitors, the monitor follows, since every monitor has its own numbers.
+label='def ws_label($all): . as $w | (.name // (.idx
+    - ([$all[] | select(.name == "term" and .output == $w.output and .idx < $w.idx)] | length) | tostring))
+    + (if ([$all[].output] | unique | length) > 1 then "  · \(.output)" else "" end);'
 
 # Prints the id of the chosen window. Entries show the app icon, the title and the workspace,
 # most recently used first; the id is looked up by position, so it never has to be displayed.
@@ -22,15 +24,22 @@ pick_window() {
     jq -r --argjson i "$index" '.[$i].id' <<<"$windows"
 }
 
-# Prints the name or niri index of the chosen workspace, usable as a reference in niri actions.
+# Prints the chosen workspace as "<output> <name>" or "<output> <niri index>". Workspaces of the
+# focused monitor come first, then the others from left to right.
 pick_workspace() {
     local workspaces index
-    workspaces=$(niri msg --json workspaces | jq 'sort_by(.output, .idx)')
+    workspaces=$(jq -n --argjson ws "$(niri msg --json workspaces)" --argjson o "$(niri msg --json outputs)" '
+        ($ws[] | select(.is_focused) | .output) as $f
+        | $ws | sort_by(if .output == $f then -1 else ($o[.output].logical.x // 0) end, ($o[.output].logical.y // 0), .idx)')
     index=$(jq -r "$label"'. as $all | .[] | ws_label($all)' <<<"$workspaces" \
         | fuzzel --dmenu --index -p "$1: ") || return
     [ "$index" -ge 0 ] 2>/dev/null || return
-    jq -r --argjson i "$index" '.[$i] | .name // (.idx | tostring)' <<<"$workspaces"
+    jq -r --argjson i "$index" '.[$i] | "\(.output) \(.name // (.idx | tostring))"' <<<"$workspaces"
 }
+
+# Workspace indices only refer to the focused monitor, so go to the workspace's monitor first.
+# Names are unique and work from anywhere.
+focused_output() { niri msg --json workspaces | jq -r '.[] | select(.is_focused) | .output'; }
 
 case "${1:-}" in
     focus-window)
@@ -42,12 +51,17 @@ case "${1:-}" in
         [ -n "$id" ] && "$here/scratchpad.sh" pull "$id"
         ;;
     focus-workspace)
-        ws=$(pick_workspace 'Focus workspace')
-        [ -n "$ws" ] && niri msg action focus-workspace "$ws"
+        read -r out ws < <(pick_workspace 'Focus workspace') || exit 0
+        [ -n "$ws" ] || exit 0
+        [ "$out" != "$(focused_output)" ] && niri msg action focus-monitor "$out"
+        niri msg action focus-workspace "$ws"
         ;;
     move-to-workspace)
-        ws=$(pick_workspace 'Move the current window to workspace')
-        [ -n "$ws" ] && niri msg action move-window-to-workspace "$ws"
+        read -r out ws < <(pick_workspace 'Move the current window to workspace') || exit 0
+        [ -n "$ws" ] || exit 0
+        # The window, and focus with it, goes to the other monitor first.
+        [ "$out" != "$(focused_output)" ] && niri msg action move-window-to-monitor "$out"
+        niri msg action move-window-to-workspace "$ws"
         ;;
     new-workspace)
         name=$(fuzzel --dmenu --prompt-only 'New workspace: ')
