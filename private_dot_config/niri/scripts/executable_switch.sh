@@ -4,8 +4,9 @@ set -uo pipefail
 
 here=$(dirname "$(readlink -f "$0")")
 
-# jq function: a workspace's name, or its number as in waybar and Mod+<n>.
-label='def ws_label($all): .name // (.idx | tostring);'
+# jq function: a workspace's name, or its number as in waybar and Mod+<n>, which skip "term".
+label='def ws_label($all): . as $w | .name // (.idx
+    - ([$all[] | select(.name == "term" and .output == $w.output and .idx < $w.idx)] | length) | tostring);'
 
 # Prints the id of the chosen window. Entries show the app icon, the title and the workspace,
 # most recently used first; the id is looked up by position, so it never has to be displayed.

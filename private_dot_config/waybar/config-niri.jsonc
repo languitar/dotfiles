@@ -16,8 +16,9 @@
     "modules-right": ["privacy", "memory#ram", "memory#swap", "disk", "pulseaudio", "backlight", "battery", "niri/language", "tray"],
 
     // The number Mod+<n> uses (niri's index on the monitor), plus the name if the workspace has one.
-    // The icon opens a <span> around the label that "format" closes; for "term" it shows a terminal
-    // symbol (>_) and hides the label.
+    // On the monitor that holds "term", ~/.config/niri/scripts/waybar.sh replaces this with a numbering
+    // that skips it. The icon opens a <span> around the label that "format" closes; for "term" it shows
+    // a terminal symbol (>_) and hides the label.
     "niri/workspaces": {
         "format": "{icon}{index} {name}</span>",
         "format-icons": {
