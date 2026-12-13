@@ -251,19 +251,18 @@ binds {
     Mod+Ctrl+Shift+K { move-column-to-workspace-up; }
     Mod+Ctrl+Shift+J { move-column-to-workspace-down; }
 
-    // Monitors: h/l focus or take the column along, u/o move single windows or whole workspaces
+    // Monitors: u/o (and Shift+h/l) focus the monitor to the left/right; with Ctrl the window goes
+    // along, with Shift the whole workspace. Ctrl+Shift+h/l take the column along.
+    Mod+U { focus-monitor-left; }
+    Mod+O { focus-monitor-right; }
     Mod+Shift+H { focus-monitor-left; }
     Mod+Shift+L { focus-monitor-right; }
+    Mod+Ctrl+U { move-window-to-monitor-left; }
+    Mod+Ctrl+O { move-window-to-monitor-right; }
     Mod+Ctrl+Shift+H { move-column-to-monitor-left; }
     Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
-    Mod+U { move-window-to-monitor-left; }
-    Mod+O { move-window-to-monitor-right; }
-    Mod+Ctrl+U { move-window-to-monitor-down; }
-    Mod+Ctrl+O { move-window-to-monitor-up; }
     Mod+Shift+U { move-workspace-to-monitor-left; }
     Mod+Shift+O { move-workspace-to-monitor-right; }
-    Mod+Ctrl+Shift+U { move-workspace-to-monitor-down; }
-    Mod+Ctrl+Shift+O { move-workspace-to-monitor-up; }
 
     // Mod+<n> goes to the nth workspace on the focused monitor, as numbered in the bar, which skips "term".
     Mod+1 { spawn "~/.config/niri/scripts/workspace.sh" "focus" "1"; }
