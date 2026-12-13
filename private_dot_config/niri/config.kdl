@@ -250,6 +250,11 @@ binds {
     Mod+Shift+J { focus-workspace-down; }
     Mod+Ctrl+Shift+K { move-column-to-workspace-up; }
     Mod+Ctrl+Shift+J { move-column-to-workspace-down; }
+    // Reorder workspaces on the monitor. Shift+Alt with u/o moves the workspace to another monitor instead.
+    Mod+Shift+Alt+K { move-workspace-up; }
+    Mod+Shift+Alt+J { move-workspace-down; }
+    Mod+Shift+Page_Up   { move-workspace-up; }
+    Mod+Shift+Page_Down { move-workspace-down; }
 
     // Monitors: u/o (and Shift+h/l) focus the monitor to the left/right; with Ctrl the window goes
     // along, with Shift the whole workspace. Ctrl+Shift+h/l take the column along. Adding Alt to the
