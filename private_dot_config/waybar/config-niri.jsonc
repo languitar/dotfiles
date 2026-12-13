@@ -16,12 +16,12 @@
     "modules-right": ["privacy", "memory#ram", "memory#swap", "disk", "pulseaudio", "backlight", "battery", "niri/language", "tray"],
 
     // The number Mod+<n> uses (niri's index on the monitor), plus the name if the workspace has one.
-    // The icon opens a <span> around the label that "format" closes; for "term" it hides the label,
-    // leaving a small empty pill.
+    // The icon opens a <span> around the label that "format" closes; for "term" it shows a terminal
+    // symbol (>_) and hides the label.
     "niri/workspaces": {
         "format": "{icon}{index} {name}</span>",
         "format-icons": {
-            "term": "<span size='1' alpha='1'>",
+            "term": "<span size='1' alpha='1'>",
             "default": "<span>"
         }
     },
