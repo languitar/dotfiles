@@ -103,7 +103,9 @@ workspace "mail"
 // Autostart
 spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc -s ~/.config/waybar/style-niri.css"
 spawn-at-startup "mako"
-// Wallpaper: city skyline from github.com/dharmx/walls (nord category; no license, personal use).
+// Wallpaper: github.com/dharmx/walls @ ed5864e, nord/a_city_skyline_with_water_reflection.png.
+// No license and the original artist is unknown, so it is not committed: chezmoi downloads it
+// (see .chezmoiexternal.toml in the chezmoi source).
 spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/languitar/Pictures/Wallpapers/nord_city_skyline.png"
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"

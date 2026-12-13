@@ -1,0 +1,8 @@
+# Wallpaper for niri (swaybg) and the greeter (greeter/install.sh copies it).
+# Not committed: github.com/dharmx/walls has no license and does not credit the
+# original artist, so it may not be redistributed. Pinned to a commit and verified.
+# There it was originally named nord_buildings.png.
+["Pictures/Wallpapers/nord_city_skyline.png"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/dharmx/walls/ed5864e529fe79d3c21d5b507e1c0273457094fa/nord/a_city_skyline_with_water_reflection.png"
+    checksum.sha256 = "76251c8892390fe3acfdda86ee98dce53e3b418cc5a16c03263afc6b459f1657"
