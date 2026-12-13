@@ -97,8 +97,8 @@ overview {
 }
 
 // Named workspaces. They come first, in this order; keep the list in scripts/workspace-cleanup.sh in sync.
-// "term" is the home of the terminal (Mod+Minus). It sits in front and is not counted: Mod+<n>, waybar
-// and scripts/switch.sh number the workspaces after it, so www = 1 and mail = 2 as in sway.
+// "term" is the home of the terminal (Mod+Minus), so it is workspace 1 and www is 2. To keep it on a
+// particular monitor, redeclare it in local.kdl with open-on-output.
 workspace "term"
 workspace "www"
 workspace "mail"
@@ -115,7 +115,7 @@ spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 // ~/.config/autostart entries (Firefox, Thunderbird, Nextcloud, gammastep-indicator, ...) are started by
 // systemd: niri.service pulls in xdg-desktop-autostart.target. Don't run dex as well, it starts them twice.
 spawn-at-startup "~/.config/niri/scripts/workspace-cleanup.sh"
-// Start on www rather than on the first workspace, which is the terminal.
+// Start on www rather than on the terminal workspace.
 spawn-at-startup "niri" "msg" "action" "focus-workspace" "www"
 // Terminal for Mod+Minus, so it is ready on first use (same command as in the binding).
 spawn-at-startup "foot" "--app-id=scratch-terminal" "--working-directory=/home/languitar"
@@ -262,28 +262,27 @@ binds {
     Mod+Ctrl+Shift+U { move-workspace-to-monitor-down; }
     Mod+Ctrl+Shift+O { move-workspace-to-monitor-up; }
 
-    // Mod+<n> goes to the nth workspace as numbered in the bar (1 = www, 2 = mail). niri's own index is
-    // one higher because "term" comes first.
-    Mod+1 { focus-workspace 2; }
-    Mod+2 { focus-workspace 3; }
-    Mod+3 { focus-workspace 4; }
-    Mod+4 { focus-workspace 5; }
-    Mod+5 { focus-workspace 6; }
-    Mod+6 { focus-workspace 7; }
-    Mod+7 { focus-workspace 8; }
-    Mod+8 { focus-workspace 9; }
-    Mod+9 { focus-workspace 10; }
-    Mod+0 { focus-workspace 11; }
-    Mod+Ctrl+1 { move-column-to-workspace 2; }
-    Mod+Ctrl+2 { move-column-to-workspace 3; }
-    Mod+Ctrl+3 { move-column-to-workspace 4; }
-    Mod+Ctrl+4 { move-column-to-workspace 5; }
-    Mod+Ctrl+5 { move-column-to-workspace 6; }
-    Mod+Ctrl+6 { move-column-to-workspace 7; }
-    Mod+Ctrl+7 { move-column-to-workspace 8; }
-    Mod+Ctrl+8 { move-column-to-workspace 9; }
-    Mod+Ctrl+9 { move-column-to-workspace 10; }
-    Mod+Ctrl+0 { move-column-to-workspace 11; }
+    // Mod+<n> goes to the nth workspace on the focused monitor, as numbered in the bar.
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+    Mod+Ctrl+0 { move-column-to-workspace 10; }
     Mod+Grave { focus-workspace-previous; }
 
     // Columns ("splits"): Mod+V stacks the window to the right into this column,

@@ -15,34 +15,9 @@
     "modules-center": ["clock"],
     "modules-right": ["privacy", "memory#ram", "memory#swap", "disk", "pulseaudio", "backlight", "battery", "niri/language", "tray"],
 
-    // The number Mod+<n> uses, plus the name if the workspace has one. niri's index is one higher
-    // because the "term" workspace comes first, hence the mapping from index to number.
-    // Each icon opens a <span> around the name that "format" closes; for "term" it hides the name.
+    // The number Mod+<n> uses (niri's index on the monitor), plus the name if the workspace has one.
     "niri/workspaces": {
-        "format": "{icon} {name}</span>",
-        "format-icons": {
-            "1": "<span size='1' alpha='1'>",
-            "2": "1<span>",
-            "3": "2<span>",
-            "4": "3<span>",
-            "5": "4<span>",
-            "6": "5<span>",
-            "7": "6<span>",
-            "8": "7<span>",
-            "9": "8<span>",
-            "10": "9<span>",
-            "11": "10<span>",
-            "12": "11<span>",
-            "13": "12<span>",
-            "14": "13<span>",
-            "15": "14<span>",
-            "16": "15<span>",
-            "17": "16<span>",
-            "18": "17<span>",
-            "19": "18<span>",
-            "20": "19<span>",
-            "21": "20<span>"
-        }
+        "format": "{index} {name}"
     },
     "niri/language": {
         "format": "󰌌 {short}",
