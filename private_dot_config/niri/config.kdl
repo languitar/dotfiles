@@ -227,16 +227,16 @@ binds {
     Mod+Shift+Q repeat=false { close-window; }
     Mod+A repeat=false { toggle-overview; }
 
-    // Focus: h/l move between columns, j/k between windows in a column and
-    // continue to the next/previous workspace at the column's ends.
-    Mod+H { focus-column-left; }
+    // Focus: h/l move between columns and continue to the neighbouring monitor at the edge, j/k
+    // between windows in a column and continue to the next/previous workspace at the column's ends.
+    Mod+H { focus-column-or-monitor-left; }
     Mod+J { focus-window-or-workspace-down; }
     Mod+K { focus-window-or-workspace-up; }
-    Mod+L { focus-column-right; }
-    Mod+Left  { focus-column-left; }
+    Mod+L { focus-column-or-monitor-right; }
+    Mod+Left  { focus-column-or-monitor-left; }
     Mod+Down  { focus-window-or-workspace-down; }
     Mod+Up    { focus-window-or-workspace-up; }
-    Mod+Right { focus-column-right; }
+    Mod+Right { focus-column-or-monitor-right; }
     Mod+Tab { focus-monitor-next; }
 
     // Move windows
