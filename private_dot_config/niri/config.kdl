@@ -125,7 +125,8 @@ spawn-at-startup "~/.config/niri/scripts/workspace-cleanup.sh"
 spawn-at-startup "niri" "msg" "action" "focus-workspace" "www"
 // Terminal for Mod+Minus, so it is ready on first use (same command as in the binding).
 spawn-at-startup "foot" "--app-id=scratch-terminal" "--working-directory=/home/languitar"
-spawn-sh-at-startup "swayidle -w timeout 300 '{ ! command -v chayang >/dev/null || chayang -d 10; } && swaylock -f' timeout 360 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
+// chayang can't run on niri (no wp_single_pixel_buffer_manager_v1), so lock directly
+spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 360 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
 
 hotkey-overlay {
     skip-at-startup
