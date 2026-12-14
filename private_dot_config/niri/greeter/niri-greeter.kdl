@@ -21,6 +21,9 @@ output "eDP-1" {
     scale 2
 }
 
+// Machine-specific monitor layout, installed by install.sh from ~/.config/niri/outputs.kdl.
+include optional=true "niri-greeter-outputs.kdl"
+
 // Run ReGreet; when it exits (after a login, or if it crashes) quit niri so greetd starts the
 // session (or restarts the greeter).
 spawn-sh-at-startup "regreet; niri msg action quit --skip-confirmation"

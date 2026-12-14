@@ -33,8 +33,11 @@ output "eDP-1" {
     scale 2
 }
 
-// Machine-specific settings (e.g. the monitor layout of a desktop) live in local.kdl next to this
-// file. It is not managed by chezmoi, may be missing, and is read last so it can override anything.
+// Machine-specific files next to this one, not managed by chezmoi, both optional and read last so
+// they can override anything:
+// - outputs.kdl: only the monitor layout (output blocks). Mark the primary monitor with
+//   focus-at-startup. The greeter uses this file too (see greeter/install.sh), so keep it to outputs.
+// - local.kdl: any other machine-specific settings, for the session only.
 
 layout {
     gaps 8
@@ -361,4 +364,5 @@ binds {
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 }
 
+include optional=true "outputs.kdl"
 include optional=true "local.kdl"

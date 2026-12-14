@@ -18,6 +18,14 @@ install -Dm644 "$here/niri-greeter.kdl"   /etc/greetd/niri-greeter.kdl
 install -Dm644 "$here/regreet.toml"       /etc/greetd/regreet.toml
 install -Dm644 "$here/regreet.css"        /etc/greetd/regreet.css
 
+# The monitor layout is machine-specific: copy the session's outputs.kdl (the output with
+# focus-at-startup is where the login prompt appears). The greeter user cannot read $HOME.
+if [ -f "$here/../outputs.kdl" ]; then
+    install -Dm644 "$here/../outputs.kdl" /etc/greetd/niri-greeter-outputs.kdl
+else
+    rm -f /etc/greetd/niri-greeter-outputs.kdl
+fi
+
 niri validate -c /etc/greetd/niri-greeter.kdl
 
 cat <<'MSG'
