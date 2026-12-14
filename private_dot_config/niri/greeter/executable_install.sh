@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs the greeter. Run it yourself, with sudo, after reviewing the files next to it:
 #   sudo ~/.config/niri/greeter/install.sh
-# It does not enable greetd or disable emptty; see the end of the output.
+# It does not enable greetd.service; see the end of the output.
 set -euo pipefail
 here=$(dirname "$(readlink -f "$0")")
 [ "$(id -u)" -eq 0 ] || { echo "run with sudo" >&2; exit 1; }
@@ -22,10 +22,6 @@ niri validate -c /etc/greetd/niri-greeter.kdl
 
 cat <<'MSG'
 
-Installed. To switch over (keep emptty installed as a fallback):
-  sudo systemctl disable emptty.service
+Installed. To use it, enable greetd (and disable any other display manager):
   sudo systemctl enable greetd.service
-  reboot
-To go back from a TTY:
-  sudo systemctl disable greetd.service && sudo systemctl enable emptty.service
 MSG

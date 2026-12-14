@@ -1,6 +1,6 @@
 # greetd: install as /etc/greetd/config.toml
 [terminal]
-# VT the greeter runs on. emptty used 7; greetd's package conflicts with getty@tty1 and uses 1.
+# VT the greeter runs on. greetd's package conflicts with getty@tty1 and uses 1.
 vt = 1
 
 [default_session]
