@@ -38,6 +38,7 @@ output "eDP-1" {
 // - outputs.kdl: only the monitor layout (output blocks). Mark the primary monitor with
 //   focus-at-startup. The greeter uses this file too (see greeter/install.sh), so keep it to outputs.
 // - local.kdl: any other machine-specific settings, for the session only.
+// A third one, workspaces.kdl, is required and included further down; chezmoi creates a default once.
 
 layout {
     gaps 8
@@ -102,9 +103,10 @@ overview {
 // Named workspaces. They come first, in this order; keep the list in scripts/workspace-cleanup.sh in sync.
 // "term" is the home of the terminal (Mod+Minus). It sits in front and is not counted on its monitor:
 // Mod+<n> (scripts/workspace.sh), waybar (scripts/waybar.sh) and scripts/switch.sh number the workspaces
-// after it, so www = 1 and mail = 2 as in sway. Other monitors count from their first workspace. To
-// keep term on a particular monitor, redeclare it in local.kdl with open-on-output.
-workspace "term"
+// after it, so www = 1 and mail = 2 as in sway. Other monitors count from their first workspace.
+// term is declared in the machine-local workspaces.kdl, which can pin it to a monitor. Declare each
+// workspace only once across all files: niri doesn't merge duplicates but creates two workspaces.
+include "workspaces.kdl"
 workspace "www"
 workspace "mail"
 

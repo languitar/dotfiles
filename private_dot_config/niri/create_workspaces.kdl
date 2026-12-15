@@ -1,0 +1,6 @@
+// Machine-local: chezmoi creates this file once and never overwrites it. Included by config.kdl.
+// The home of the terminal (Mod+Minus). With several monitors, pin it to the primary one:
+//   workspace "term" {
+//       open-on-output "DP-2"
+//   }
+workspace "term"
