@@ -1,0 +1,13 @@
+// Waybar config for scroll: the niri bar with sway modules, which work through scroll's SWAYSOCK.
+// Only reads config-niri.jsonc, so changes to the niri bar show up here as well.
+{
+    "include": ["~/.config/waybar/config-niri.jsonc"],
+
+    "modules-left": ["idle_inhibitor", "sway/workspaces", "sway/mode"],
+    "modules-right": ["privacy", "memory#ram", "memory#swap", "disk", "pulseaudio", "backlight", "battery", "sway/language", "tray"],
+
+    "sway/language": {
+        "format": "󰌌 {short}",
+        "on-click": "scrollmsg input type:keyboard xkb_switch_layout next"
+    }
+}

@@ -10,3 +10,8 @@
 {{- if ne .chezmoi.os "windows" }}
 .wezterm.lua
 {{- end}}
+
+# Machine-specific, differs per computer
+.profile
+.config/scroll/local.conf
+.config/scroll/icc

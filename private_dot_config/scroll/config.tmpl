@@ -1,0 +1,346 @@
+# scroll config: keys and behaviour from ~/.config/sway/config, look and scrolling-specific keys from
+# ~/.config/niri/config.kdl. Where both setups use a key, sway's meaning wins, except where
+# scroll has no equivalent (marked below). Reference: man 5 scroll.
+
+set $mod Mod4
+set $scripts ~/.config/scroll/scripts
+# Scripts that don't depend on the compositor are shared with niri.
+set $niri_scripts ~/.config/niri/scripts
+
+# ---------------------------------------------------------------------------
+# Look (Nord, as in niri): https://www.nordtheme.com/docs/colors-and-palettes
+# ---------------------------------------------------------------------------
+
+font pango:JetBrainsMono Nerd Font 9
+default_border pixel 2
+default_floating_border pixel 2
+# scroll adds these up, giving 8 px between windows and at the edges.
+gaps inner 4
+gaps outer 4
+default_decoration border_radius 10 shadow true shadow_size 2 shadow_blur 20 shadow_offset 0 4 shadow_color #00000060
+
+# The indicator marks the side of the focused window where the next one opens (see $mod+b / $mod+v).
+#                       border  backgr. text    indic.  child border
+client.focused          #88c0d0 #88c0d0 #2e3440 #a3be8c #88c0d0
+client.focused_inactive #4c566a #3b4252 #d8dee9 #4c566a #4c566a
+client.unfocused        #4c566a #2e3440 #d8dee9 #4c566a #4c566a
+client.urgent           #bf616a #bf616a #eceff4 #bf616a #bf616a
+client.sticky           #4c566a #2e3440 #d8dee9 #4c566a #4c566a
+client.sticky_focused   #81a1c1 #81a1c1 #2e3440 #81a1c1 #81a1c1
+
+workspace_labels_color #88c0d0ff
+workspace_labels_background #2e3440f2
+jump_labels_color #88c0d0ff
+jump_labels_background #2e3440cc
+
+output * bg ~/Pictures/Wallpapers/nord_city_skyline.png fill
+
+# Short springs without bounce, like niri's defaults.
+animations {
+    enabled yes
+    default yes spring 220 1
+    workspace_switch yes spring 200 1
+    window_open yes 150 var simple [ 0.16 1 0.3 1 ]
+    fade_in yes 150 var simple [ 0.16 1 0.3 1 ]
+    fade_out yes 150 var simple [ 0.5 1 0.89 1 ]
+}
+
+# ---------------------------------------------------------------------------
+# Layout
+# ---------------------------------------------------------------------------
+
+layout_default_width 0.5
+layout_default_height 1.0
+layout_widths [0.33333333 0.5 0.66666667 1.0]
+layout_heights [0.33333333 0.5 0.66666667 1.0]
+cycle_size_wrap true
+# Keep columns at the left edge instead of centering them, as in niri.
+center_horizontal_if_fits false
+center_vertical_if_fits false
+
+# ---------------------------------------------------------------------------
+# Input and outputs
+# ---------------------------------------------------------------------------
+
+input type:keyboard {
+    xkb_layout us
+    xkb_variant altgr-intl
+    xkb_options caps:escape,compose:menu
+    xkb_numlock enabled
+}
+
+input type:touchpad {
+    natural_scroll enabled
+    tap enabled
+    middle_emulation enabled
+    dwt enabled
+}
+
+# Laptop display
+output eDP-1 scale 2
+
+# ---------------------------------------------------------------------------
+# Programs
+# ---------------------------------------------------------------------------
+
+# Use Mouse+$mod to drag floating windows to their wanted position
+floating_modifier $mod normal
+
+bindsym $mod+Return exec foot
+bindsym $mod+space exec cmd=$(bash -c 'compgen -c' | sort -u | fuzzel --dmenu -p 'run: ') && exec bash -c "$cmd"
+bindsym $mod+d exec fuzzel
+bindsym $mod+t exec $niri_scripts/fuzzelbw.sh
+bindsym $mod+Shift+t exec $niri_scripts/fuzzelbw.sh --user
+bindsym $mod+Shift+0 exec $niri_scripts/ykoath.sh
+bindsym $mod+Control+x exec swaylock -f
+bindsym $mod+p exec $scripts/screenshot.sh
+bindsym $mod+Shift+p exec $scripts/screenshot.sh --delay
+# Clipboard history (niri)
+bindsym $mod+Shift+v exec sel=$(cliphist list | fuzzel --dmenu --with-nth 2 -p 'clipboard: ') && [ -n "$sel" ] && printf '%s' "$sel" | cliphist decode | wl-copy
+# Notifications (niri)
+bindsym $mod+Control+n exec makoctl dismiss
+bindsym $mod+Control+Shift+n exec makoctl dismiss --all
+
+# Quick switching via fuzzel
+bindsym $mod+Shift+m exec $scripts/switch.sh focus-window
+bindsym $mod+m exec $scripts/switch.sh focus-workspace
+bindsym $mod+i exec $scripts/switch.sh move-to-workspace
+bindsym $mod+Shift+i exec $scripts/switch.sh pull-window
+bindsym $mod+n exec $scripts/switch.sh new-workspace
+bindsym $mod+Shift+n exec $scripts/switch.sh rename-workspace
+bindsym $mod+y [urgent=latest] focus
+
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec $scripts/exit.sh
+
+# ---------------------------------------------------------------------------
+# Scratchpad
+# ---------------------------------------------------------------------------
+
+# Floating terminal: show or hide it, starting it again if it was closed. The script sets the size.
+bindsym --no-repeat $mod+minus exec $scripts/scratch-terminal.sh
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+backspace [class="Logseq"] scratchpad show
+bindsym $mod+Shift+backspace scratchpad show
+
+# ---------------------------------------------------------------------------
+# Windows
+# ---------------------------------------------------------------------------
+
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Left/right moves the whole column, up/down the window within it.
+bindsym $mod+Control+h move left
+bindsym $mod+Control+j move down
+bindsym $mod+Control+k move up
+bindsym $mod+Control+l move right
+
+# Take only the focused window out of its column, or put it into the neighbouring one (niri).
+bindsym $mod+comma move left nomode
+bindsym $mod+period move right nomode
+bindsym $mod+bracketleft move left nomode
+bindsym $mod+bracketright move right nomode
+
+# Where the next window opens, like sway's split h/v: b = new column, v = in this column.
+bindsym $mod+b set_mode h
+bindsym $mod+v set_mode v
+
+# scroll has no stacked or tabbed layout. Instead, show all windows of the column and pick one by its label.
+bindsym --no-repeat $mod+s jump container
+# Switch between a row of columns and a column of rows
+bindsym $mod+e layout_transpose
+
+# Overview as in niri, instead of sway's focus parent.
+bindsym --no-repeat $mod+a scale_workspaces toggle
+# Zoom out until the whole current workspace fits
+bindsym --no-repeat $mod+q scale_workspace overview
+
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+f fullscreen global
+# Maximize (niri: Mod+Shift+F)
+bindsym $mod+Control+f toggle_size this 1.0 1.0
+# Center the column (niri)
+bindsym $mod+c align center
+
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+Shift+s sticky toggle
+bindsym $mod+Control+space focus mode_toggle
+
+# Sizes. $mod+r cycles through the preset widths as in niri, so resize mode is on $mod+Shift+r (sway: $mod+r).
+bindsym $mod+r cycle_size h next
+bindsym $mod+Control+r cycle_size v next
+bindsym $mod+Mod1+h resize shrink width 10 ppt
+bindsym $mod+Mod1+j resize grow height 10 ppt
+bindsym $mod+Mod1+k resize shrink height 10 ppt
+bindsym $mod+Mod1+l resize grow width 10 ppt
+
+mode "resize" {
+    bindsym h resize shrink width 10 ppt
+    bindsym j resize grow height 10 ppt
+    bindsym k resize shrink height 10 ppt
+    bindsym l resize grow width 10 ppt
+    bindsym Left resize shrink width 10 ppt
+    bindsym Down resize grow height 10 ppt
+    bindsym Up resize shrink height 10 ppt
+    bindsym Right resize grow width 10 ppt
+
+    # Preset widths
+    bindsym r cycle_size h next
+    bindsym Shift+r cycle_size h prev
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+Shift+r mode "resize"
+
+# ---------------------------------------------------------------------------
+# Workspaces and monitors
+# ---------------------------------------------------------------------------
+
+# Stop at the first and last workspace, as in niri.
+workspace_switch_wrapping no
+workspace_next_on_output_create_empty no
+bindsym $mod+Shift+k workspace prev_on_output
+bindsym $mod+Shift+j workspace next_on_output
+bindsym $mod+Left workspace prev_on_output
+bindsym $mod+Shift+h workspace prev_on_output
+bindsym $mod+Right workspace next_on_output
+bindsym $mod+Shift+l workspace next_on_output
+bindsym $mod+grave workspace back_and_forth
+
+bindsym $mod+1 workspace number 1 www
+bindsym $mod+2 workspace number 2 mail
+bindsym $mod+3 workspace number 3 chat
+bindsym $mod+4 workspace number 4 music
+bindsym $mod+5 workspace number 5 www-sup
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+# Move to a workspace and go along (niri)
+bindsym $mod+Control+1 move container to workspace number 1 www; workspace number 1 www
+bindsym $mod+Control+2 move container to workspace number 2 mail; workspace number 2 mail
+bindsym $mod+Control+3 move container to workspace number 3 chat; workspace number 3 chat
+bindsym $mod+Control+4 move container to workspace number 4 music; workspace number 4 music
+bindsym $mod+Control+5 move container to workspace number 5 www-sup; workspace number 5 www-sup
+bindsym $mod+Control+6 move container to workspace number 6; workspace number 6
+bindsym $mod+Control+7 move container to workspace number 7; workspace number 7
+bindsym $mod+Control+8 move container to workspace number 8; workspace number 8
+bindsym $mod+Control+9 move container to workspace number 9; workspace number 9
+bindsym $mod+Control+0 move container to workspace number 10; workspace number 10
+
+bindsym $mod+Tab focus output left
+
+# Monitors, as in niri: plain keys focus (each monitor keeps its position), Control moves the window,
+# Shift the workspace. Add Mod1 for down/up.
+bindsym $mod+u focus output left
+bindsym $mod+o focus output right
+bindsym $mod+Mod1+u focus output down
+bindsym $mod+Mod1+o focus output up
+
+bindsym $mod+Control+u move container to output left
+bindsym $mod+Control+o move container to output right
+bindsym $mod+Control+Mod1+u move container to output down
+bindsym $mod+Control+Mod1+o move container to output up
+
+bindsym $mod+Shift+u move workspace to output left
+bindsym $mod+Shift+o move workspace to output right
+bindsym $mod+Control+Shift+u move workspace to output down
+bindsym $mod+Control+Shift+o move workspace to output up
+
+# Mouse wheel (niri): workspaces, with Shift along the columns
+bindsym --whole-window $mod+button4 workspace prev_on_output
+bindsym --whole-window $mod+button5 workspace next_on_output
+bindsym --whole-window $mod+Shift+button4 focus left
+bindsym --whole-window $mod+Shift+button5 focus right
+
+# Touchpad: three fingers scroll the layout (built in)
+bindgesture swipe:4:right workspace prev_on_output
+bindgesture swipe:4:left workspace next_on_output
+bindgesture swipe:4:up scale_workspaces toggle
+
+# ---------------------------------------------------------------------------
+# Media keys (with wob feedback)
+# ---------------------------------------------------------------------------
+
+set $WOBSOCK $XDG_RUNTIME_DIR/wob.sock
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set +5% -m | cut -d ',' -f 4 | tr -d '%' > $WOBSOCK
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%- -m | cut -d ',' -f 4 | tr -d '%' > $WOBSOCK
+bindsym XF86KbdBrightnessUp exec brightnessctl -d smc::kbd_backlight set +5% -m | cut -d ',' -f 4 | tr -d '%' > $WOBSOCK
+bindsym XF86KbdBrightnessDown exec brightnessctl -d smc::kbd_backlight set 5%- -m | cut -d ',' -f 4 | tr -d '%' > $WOBSOCK
+bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5% && pactl get-sink-volume @DEFAULT_SINK@ | head -n 1| awk '{print substr($5, 1, length($5)-1)}' > $WOBSOCK
+bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5% && pactl get-sink-volume @DEFAULT_SINK@ | head -n 1| awk '{print substr($5, 1, length($5)-1)}' > $WOBSOCK
+bindsym --locked XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle && ( [ "$(pactl get-sink-mute @DEFAULT_SINK@)" = "Mute: yes" ] && echo 0 > $WOBSOCK ) || pactl get-sink-volume @DEFAULT_SINK@ | head -n 1| awk '{print substr($5, 1, length($5)-1)}' > $WOBSOCK
+bindsym --locked XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioStop exec playerctl stop
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+
+# ---------------------------------------------------------------------------
+# Window rules
+# ---------------------------------------------------------------------------
+
+# assign places a window before it is sized, so it gets the default size of the target monitor. With
+# for_window + move it would keep the size of the monitor it first opened on.
+assign [app_id="firefox"] workspace 1 www
+assign [class="ncspot"] workspace 4 music
+assign [app_id="ncspot"] workspace 4 music
+assign [app_id="(?i)thunderbird"] workspace 2 mail
+assign [app_id="^mcabber$"] workspace 3 chat
+for_window [title="Element.*"] move to workspace 3 chat
+assign [app_id="^weechat$"] workspace 3 chat
+assign [app_id="Slack"] workspace 3 chat
+assign [app_id="Element"] workspace 3 chat
+assign [app_id="Rocket.Chat"] workspace 3 chat
+
+for_window [app_id="thunderbird" instance="Dialog"] floating enable
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [class="jetbrains-.*" title="splash"] floating enable
+for_window [title="Firefox — Sharing Indicator"] floating enable
+for_window [app_id="firefox" title=".*Bitwarden Password Manager.*"] floating enable
+for_window [app_id="firefox$" title="^Picture-in-Picture$"] floating enable
+# Screenshot editor ($mod+p)
+for_window [app_id="^com\.gabm\.satty$"] floating enable
+
+for_window [app_id="^floating-terminal$"] floating enable, move scratchpad
+for_window [class="Logseq"] move scratchpad
+
+# ---------------------------------------------------------------------------
+# Bar and autostart
+# ---------------------------------------------------------------------------
+
+bar {
+    # Needs an absolute path, scroll does not expand ~ here. chezmoi fills in the home directory.
+    scrollbar_command {{ .chezmoi.homeDir }}/.config/scroll/scripts/waybar.sh
+}
+
+# Hands the session environment to systemd and dbus, and sets XDG_CURRENT_DESKTOP=scroll
+include /etc/scroll/config.d/*
+exec systemctl --user import-environment SWAYSOCK
+exec dbus-update-activation-environment --systemd SWAYSOCK
+
+exec wl-paste --watch cliphist store
+exec mako
+exec foot --app-id=floating-terminal
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec 'sleep 2; dex -a -e scroll'
+exec swayidle -w \
+    timeout 300 'chayang -d 10 && swaylock -f' \
+    timeout 360 'scrollmsg "output * power off"' \
+        resume 'scrollmsg "output * power on"' \
+    before-sleep 'scrollmsg "output * power on"' \
+    before-sleep 'swaylock -f' \
+    after-resume 'scrollmsg "output * power on"'
+
+# Machine-specific: monitor positions and devices come from sway (same syntax), the rest from local.conf.
+include ~/.config/sway/config.d/output[s]
+include ~/.config/sway/config.d/input[s]
+include ~/.config/scroll/local.con[f]

@@ -1,0 +1,17 @@
+/* The niri look plus what only the sway modules have. */
+@import url("../../waybar/style-niri.css");
+
+/* Shown on a monitor that isn't focused; the focused one is frost, as in niri. */
+#workspaces button.visible:not(.focused) {
+    background: @nord3;
+    color: @nord6;
+}
+
+/* Binding mode, e.g. resize */
+#mode {
+    background: @yellow;
+    color: @nord0;
+    border-radius: 9px;
+    margin-left: 8px;
+    padding: 0 10px;
+}
