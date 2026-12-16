@@ -1,0 +1,9 @@
+# greetd: install as /etc/greetd/config.toml
+[terminal]
+# VT the greeter runs on. greetd's package conflicts with getty@tty1 and uses 1.
+vt = 1
+
+[default_session]
+# ReGreet runs in its own small scroll instance, which exits together with ReGreet.
+command = "scroll -c /etc/greetd/scroll-greeter.conf"
+user = "greeter"

@@ -1,0 +1,141 @@
+/* ReGreet: install as /etc/greetd/regreet.css. Nord, matching fuzzel/swaylock/waybar. */
+@define-color nord0  #2e3440;
+@define-color nord1  #3b4252;
+@define-color nord2  #434c5e;
+@define-color nord3  #4c566a;
+@define-color nord4  #d8dee9;
+@define-color nord6  #eceff4;
+@define-color frost  #88c0d0;
+@define-color frost2 #81a1c1;
+@define-color red    #bf616a;
+@define-color orange #d08770;
+@define-color green  #a3be8c;
+
+/* Override libadwaita's named colours so stock widgets pick up Nord. */
+@define-color accent_color @frost;
+@define-color accent_bg_color @frost;
+@define-color accent_fg_color @nord0;
+@define-color destructive_color @red;
+@define-color destructive_bg_color @red;
+@define-color destructive_fg_color @nord6;
+@define-color window_bg_color @nord0;
+@define-color window_fg_color @nord4;
+@define-color view_bg_color @nord1;
+@define-color view_fg_color @nord4;
+@define-color popover_bg_color @nord1;
+@define-color popover_fg_color @nord4;
+
+window {
+    color: @nord4;
+}
+
+/* The login box and the clock: translucent Nord panels like fuzzel (2e3440f2). */
+frame.background {
+    background-color: alpha(@nord0, 0.95);
+    color: @nord4;
+    border: 2px solid @frost;
+    border-radius: 12px;
+    padding: 18px 24px;
+}
+
+/* Login box only (the clock frame is smaller): a bit more room. */
+frame.background > grid {
+    min-width: 380px;
+}
+
+label {
+    color: @nord4;
+}
+
+entry,
+combobox button.combo {
+    background-color: @nord1;
+    color: @nord6;
+    border: 1px solid @nord3;
+    border-radius: 8px;
+    min-height: 34px;
+    box-shadow: none;
+}
+
+entry:focus-within,
+combobox button.combo:focus {
+    border-color: @frost;
+    outline: none;
+}
+
+entry > text > selection {
+    background-color: @frost;
+    color: @nord0;
+}
+
+popover > contents,
+popover.menu > contents {
+    background-color: @nord1;
+    color: @nord4;
+    border: 1px solid @frost;
+    border-radius: 8px;
+}
+
+popover modelbutton:hover,
+popover cellview:hover {
+    background-color: @nord2;
+}
+
+button {
+    background-color: @nord1;
+    color: @nord4;
+    border: 1px solid @nord3;
+    border-radius: 8px;
+    box-shadow: none;
+    background-image: none;
+}
+
+button:hover {
+    background-color: @nord2;
+}
+
+button:checked {
+    background-color: @nord3;
+    border-color: @frost2;
+}
+
+button.suggested-action {
+    background-color: @frost;
+    color: @nord0;
+    border-color: @frost;
+    font-weight: bold;
+}
+
+button.suggested-action:hover {
+    background-color: @frost2;
+    border-color: @frost2;
+}
+
+button.destructive-action {
+    background-color: alpha(@nord0, 0.95);
+    color: @red;
+    border: 2px solid @red;
+}
+
+button.destructive-action:hover {
+    background-color: @red;
+    color: @nord6;
+}
+
+/* Error and info messages ("Login failed", ...) at the bottom. */
+infobar > revealer > box {
+    background-color: alpha(@nord0, 0.95);
+    color: @nord4;
+    border: 2px solid @frost2;
+    border-radius: 12px;
+}
+
+infobar.error > revealer > box {
+    border-color: @red;
+    color: @red;
+}
+
+infobar.warning > revealer > box {
+    border-color: @orange;
+    color: @orange;
+}
