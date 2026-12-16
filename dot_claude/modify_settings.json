@@ -1,10 +1,11 @@
 #!/bin/sh
 # Claude Code rewrites settings.json itself and it holds machine-specific
-# entries, so chezmoi only manages the statusLine key and keeps the rest.
+# entries, so chezmoi only manages the statusLine and preferredNotifChannel
+# keys and keeps the rest.
 current=$(cat)
 [ -n "$current" ] || current='{}'
 printf '%s\n' "$current" | jq --indent 2 '.statusLine = {
   "type": "command",
   "command": "bash ~/.claude/statusline.sh",
   "padding": 0
-}'
+} | .preferredNotifChannel = "terminal_bell"'
