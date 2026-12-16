@@ -4,8 +4,8 @@
 
 set $mod Mod4
 set $scripts ~/.config/scroll/scripts
-# Scripts that don't depend on the compositor are shared with niri.
-set $niri_scripts ~/.config/niri/scripts
+# Scripts that don't depend on the compositor.
+set $shared_scripts ~/.config/scripts
 
 # ---------------------------------------------------------------------------
 # Look (Nord, as in niri): https://www.nordtheme.com/docs/colors-and-palettes
@@ -89,9 +89,9 @@ floating_modifier $mod normal
 bindsym $mod+Return exec foot
 bindsym $mod+space exec cmd=$(bash -c 'compgen -c' | sort -u | fuzzel --dmenu -p 'run: ') && exec bash -c "$cmd"
 bindsym $mod+d exec fuzzel
-bindsym $mod+t exec $niri_scripts/fuzzelbw.sh
-bindsym $mod+Shift+t exec $niri_scripts/fuzzelbw.sh --user
-bindsym $mod+Shift+0 exec $niri_scripts/ykoath.sh
+bindsym $mod+t exec $shared_scripts/fuzzelbw.sh
+bindsym $mod+Shift+t exec $shared_scripts/fuzzelbw.sh --user
+bindsym $mod+Shift+0 exec $shared_scripts/ykoath.sh
 bindsym $mod+Control+x exec swaylock -f
 bindsym $mod+p exec $scripts/screenshot.sh
 bindsym $mod+Shift+p exec $scripts/screenshot.sh --delay

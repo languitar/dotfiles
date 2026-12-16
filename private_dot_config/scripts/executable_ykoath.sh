@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Type a YubiKey OTP code into the focused window. niri port of ~/.config/sway/ykoath.sh.
+# Type a YubiKey OTP code into the focused window.
+# Used by scroll and niri. Port of ~/.config/sway/ykoath.sh.
 
 set -e
 set -o pipefail

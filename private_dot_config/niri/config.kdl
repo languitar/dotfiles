@@ -208,9 +208,9 @@ binds {
     Mod+Minus hotkey-overlay-title="Toggle terminal workspace" { spawn "~/.config/niri/scripts/scratchpad.sh" "toggle" "term" "^scratch-terminal$" "foot" "--app-id=scratch-terminal" "--working-directory=/home/languitar"; }
     Mod+Space hotkey-overlay-title="Run command" { spawn-sh "cmd=$(bash -c 'compgen -c' | sort -u | fuzzel --dmenu -p 'run: ') && exec bash -c \"$cmd\""; }
     Mod+D hotkey-overlay-title="Run application" { spawn "fuzzel"; }
-    Mod+T hotkey-overlay-title="Type password" { spawn "~/.config/niri/scripts/fuzzelbw.sh"; }
-    Mod+Shift+T hotkey-overlay-title=null { spawn "~/.config/niri/scripts/fuzzelbw.sh" "--user"; }
-    Mod+Shift+0 hotkey-overlay-title=null { spawn "~/.config/niri/scripts/ykoath.sh"; }
+    Mod+T hotkey-overlay-title="Type password" { spawn "~/.config/scripts/fuzzelbw.sh"; }
+    Mod+Shift+T hotkey-overlay-title=null { spawn "~/.config/scripts/fuzzelbw.sh" "--user"; }
+    Mod+Shift+0 hotkey-overlay-title=null { spawn "~/.config/scripts/ykoath.sh"; }
     Mod+Ctrl+X hotkey-overlay-title="Lock screen" { spawn "swaylock" "-f"; }
     Mod+P hotkey-overlay-title="Screenshot" { spawn "~/.config/niri/scripts/screenshot.sh"; }
     Mod+Shift+P hotkey-overlay-title=null { spawn "~/.config/niri/scripts/screenshot.sh" "--delay"; }

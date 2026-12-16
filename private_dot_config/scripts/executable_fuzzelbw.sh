@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Type a password (or, with --user, a username) from rbw into the focused window.
-# niri port of ~/.config/sway/wofibw.sh.
+# Works in any wlroots-style compositor; used by scroll and niri. Port of ~/.config/sway/wofibw.sh.
 
 set -e
 set -o pipefail
