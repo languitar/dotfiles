@@ -23,7 +23,9 @@ toggle() {
 }
 
 toggle && exit
-setsid -f foot --app-id=floating-terminal >/dev/null 2>&1
+# With dpi-aware=yes the font changes between monitors, and by default foot then resizes the window to fit
+# its rows and columns, undoing the size set above. keep-grid=no alone is not enough.
+setsid -f foot --app-id=floating-terminal -o resize-keep-grid=no -o resize-by-cells=no >/dev/null 2>&1
 # The window rule puts it into the scratchpad as soon as it opens.
 for _ in {1..40}; do
     sleep 0.05
