@@ -14,9 +14,8 @@ set $shared_scripts ~/.config/scripts
 font pango:JetBrainsMono Nerd Font 9
 default_border pixel 2
 default_floating_border pixel 2
-# scroll adds these up, giving 8 px between windows and at the edges.
-gaps inner 4
-gaps outer 4
+gaps inner 0
+gaps outer 0
 default_decoration border_radius 10 shadow true shadow_size 2 shadow_blur 20 shadow_offset 0 4 shadow_color #00000060
 
 # The indicator marks the side of the focused window where the next one opens (see $mod+b / $mod+v).
@@ -54,8 +53,7 @@ layout_default_height 1.0
 layout_widths [0.33333333 0.5 0.66666667 1.0]
 layout_heights [0.33333333 0.5 0.66666667 1.0]
 cycle_size_wrap true
-# Keep columns at the left edge instead of centering them, as in niri.
-center_horizontal_if_fits false
+# Keep windows at the top of their column instead of centering them. Columns that all fit are centered (default).
 center_vertical_if_fits false
 
 # ---------------------------------------------------------------------------
