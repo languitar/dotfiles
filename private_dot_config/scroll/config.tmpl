@@ -74,6 +74,10 @@ input type:touchpad {
     dwt enabled
 }
 
+# Focus on click only, as in niri. Focusing a partly visible column by hovering would scroll the layout.
+# "full" would still focus windows that are completely visible.
+focus_follows_mouse no
+
 # Laptop display
 output eDP-1 scale 2
 
