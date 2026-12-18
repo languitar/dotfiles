@@ -258,10 +258,11 @@ bindsym --whole-window $mod+button5 workspace next_on_output
 bindsym --whole-window $mod+Shift+button4 focus left
 bindsym --whole-window $mod+Shift+button5 focus right
 
-# Touchpad: three fingers scroll the layout (built in)
-bindgesture swipe:4:right workspace prev_on_output
-bindgesture swipe:4:left workspace next_on_output
-bindgesture swipe:4:up scale_workspaces toggle
+# Touchpad: three fingers scroll the layout (built in). Binding any three-finger swipe disables that.
+bindgesture swipe:4:up workspace next_on_output
+bindgesture swipe:4:down workspace prev_on_output
+bindgesture swipe:4:left scale_workspaces toggle
+bindgesture swipe:4:right scale_workspaces toggle
 
 # ---------------------------------------------------------------------------
 # Media keys (with wob feedback)
