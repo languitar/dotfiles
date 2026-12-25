@@ -73,3 +73,8 @@ set -x ZK_NOTEBOOK_DIR ~/Nextcloud/notes/zettelkasten/
 check_mail
 
 [ -s ~/.jabba/jabba.fish ]; and source ~/.jabba/jabba.fish
+
+# direnv support
+if type -q direnv
+    direnv hook fish | source
+end
