@@ -18,6 +18,8 @@ install -Dm644 "$home/Pictures/Wallpapers/nord_city_skyline.png" \
 install -Dm644 "$here/scroll-greeter.conf" /etc/greetd/scroll-greeter.conf
 install -Dm644 "$here/regreet.toml"        /etc/greetd/regreet.toml
 install -Dm644 "$here/regreet.css"         /etc/greetd/regreet.css
+# Replaces the package's session file, to set XDG_CURRENT_DESKTOP.
+install -Dm644 "$here/scroll.desktop"      /usr/local/share/wayland-sessions/scroll.desktop
 
 # Machine-specific and optional: the monitor layout shared with sway and scroll, and local.conf, which
 # picks the monitor for the login prompt.

@@ -1,0 +1,9 @@
+# scroll session: install as /usr/local/share/wayland-sessions/scroll.desktop, where it replaces the
+# package's file. scroll does not set XDG_CURRENT_DESKTOP, and neither does ReGreet. Without it, programs
+# started by scroll do not see a desktop, e.g. Wine creates no launchers.
+[Desktop Entry]
+Name=Scroll
+Comment=An i3-compatible Wayland compositor (sway) with a PaperWM layout
+Exec=env XDG_CURRENT_DESKTOP=scroll scroll
+Type=Application
+DesktopNames=scroll;wlroots
