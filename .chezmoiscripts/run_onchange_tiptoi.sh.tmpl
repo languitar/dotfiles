@@ -1,0 +1,19 @@
+{{- /* Renders to nothing, so chezmoi skips it, unless Wine and tiptoi Manager (in ~/.wine) are installed. */ -}}
+{{- if and (eq .chezmoi.os "linux") (lookPath "wine") (stat (joinPath .chezmoi.homeDir ".wine/drive_c/Program Files/tiptoi® Manager")) -}}
+#!/usr/bin/env bash
+# Shows the tiptoi pen to tiptoi Manager as the removable drive T:. Wine maps the pen by itself, but as a
+# fixed disk, which the manager seems to ignore, and overriding the type of that drive has no effect.
+# Wine reads the type when it starts: run "wineserver -k" once afterwards.
+set -euo pipefail
+export WINEPREFIX="${WINEPREFIX:-$HOME/.wine}" WINEDEBUG=-all
+link="$WINEPREFIX/dosdevices/t:"
+target="/run/media/{{ .chezmoi.username }}/tiptoi"
+
+if [ -L "$link" ] && [ "$(readlink "$link")" != "$target" ]; then
+    echo "wine drive T: already points to $(readlink "$link"), not changing it" >&2
+    exit 1
+fi
+[ -L "$link" ] || ln -s "$target" "$link"
+# "floppy" is Wine's name for a removable drive.
+wine reg add 'HKLM\Software\Wine\Drives' /v 't:' /t REG_SZ /d floppy /f
+{{ end -}}
