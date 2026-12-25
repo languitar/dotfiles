@@ -21,6 +21,13 @@ install -Dm644 "$here/regreet.css"         /etc/greetd/regreet.css
 # Replaces the package's session file, to set XDG_CURRENT_DESKTOP.
 install -Dm644 "$here/scroll.desktop"      /usr/local/share/wayland-sessions/scroll.desktop
 
+# PAM: the package's file plus gnome-keyring, which unlocks the login keyring at login. pacman keeps
+# this file on greetd upgrades and writes its own version to /etc/pam.d/greetd.pacnew.
+if [ -f /etc/pam.d/greetd ] && [ ! -e /etc/pam.d/greetd.orig ]; then
+    cp /etc/pam.d/greetd /etc/pam.d/greetd.orig
+fi
+install -Dm644 "$here/pam-greetd" /etc/pam.d/greetd
+
 # Machine-specific and optional: the monitor layout shared with sway and scroll, and local.conf, which
 # picks the monitor for the login prompt.
 install_optional() {
