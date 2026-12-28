@@ -1,0 +1,11 @@
+{
+  "extends": "nolabs-ai/maki",
+  "meta": {
+    "name": "maki-local",
+    "version": "1.0.0",
+    "description": "Official maki pack plus local additions"
+  },
+  "filesystem": {
+    "read_file": ["$HOME/.gitlocal"]
+  }
+}

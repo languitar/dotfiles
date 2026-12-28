@@ -1,0 +1,5 @@
+# TEMPORARY: list OpenCode's free models; remove once OpenCode Go is set up.
+# As of 2026-12-25 OpenCode's gateway refuses these models from any client
+# other than OpenCode itself, so they are listed but requests fail.
+[opencode]
+enable_free_models = true
