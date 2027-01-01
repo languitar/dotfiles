@@ -1,0 +1,3 @@
+[opencode]
+# Subscription is active; free models are no longer needed.
+enable_free_models = false

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run maki inside the nono sandbox. Unsandboxed: /usr/bin/maki
+# Grants read/write to the current directory, so start it in a project.
+exec nono run -s --profile maki-local --allow-cwd -- /usr/bin/maki "$@"
